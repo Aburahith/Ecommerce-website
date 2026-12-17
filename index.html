@@ -1,544 +1,497 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechMart E-Commerce Store</title>
-  <meta name="google-site-verification" content="PTHOtmuoOzz2NmpnngjhZKDBJCQS2T3ZDEWTYREyL3Y" />
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechMart | Premium Tech Store</title>
+<meta name="google-site-verification" content="PTHOtmuoOzz2NmpnngjhZKDBJCQS2T3ZDEWTYREyL3Y">
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f9;
-      color: #1f2937;
-      line-height: 1.5;
-    }
-
-    header {
-      background-color: #111827;
-      color: #ffffff;
-      padding: 16px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      color: #e5e7eb;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: #38bdf8;
-    }
-
-    .cart-btn {
-      background-color: #0284c7;
-      color: #ffffff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .cart-btn:hover {
-      background-color: #0369a1;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 24px auto;
-      padding: 0 18px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      color: #ffffff;
-      padding: 28px 24px;
-      border-radius: 10px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: #dbeafe;
-      font-size: 15px;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .search-input {
-      flex: 1 1 240px;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 14px;
-      background-color: #ffffff;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 8px 14px;
-      border: 1px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #1f2937;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background-color: #111827;
-      color: #ffffff;
-      border-color: #111827;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: bold;
-      background-color: #e0f2fe;
-      color: #0369a1;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: #475569;
-      margin-bottom: 14px;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      gap: 10px;
-    }
-
-    .price {
-      font-size: 17px;
-      font-weight: bold;
-      color: #0f172a;
-    }
-
-    .add-btn {
-      background-color: #16a34a;
-      color: #ffffff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .add-btn:hover {
-      background-color: #15803d;
-    }
-
-    .cart-panel {
-      margin-top: 32px;
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 20px;
-    }
-
-    .cart-panel h2 {
-      font-size: 20px;
-      margin-bottom: 14px;
-    }
-
-    .cart-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 14px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .remove-btn {
-      background-color: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .cart-footer {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .total-text {
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    .checkout-btn {
-      background-color: #111827;
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #15803d;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 13px;
-      color: #64748b;
-    }
-  </style>
+<style>
+:root {
+  --ivory:#F5F0E6;
+  --black:#101114;
+  --charcoal:#242424;
+  --beige:#CBB99A;
+  --white:#FFFCF6;
+  --muted:#77736C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--ivory);
+  color:var(--black);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+header{
+  background:var(--black);
+  color:var(--white);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 18px #00000015;
+}
+.nav-wrap{
+  max-width:1200px;margin:auto;padding:17px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--beige)}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:14px;color:#e9e5dd;transition:.25s}
+.nav-links a:hover{color:var(--beige)}
+.cart-btn,.menu-btn{
+  border:1px solid var(--beige);background:var(--beige);
+  color:var(--black);padding:9px 16px;border-radius:5px;
+  font-weight:bold;
+}
+.menu-btn{display:none}
+.container{max-width:1200px;margin:auto;padding:0 22px}
+.hero{
+  min-height:440px;margin:32px auto 48px;
+  background:linear-gradient(110deg,#171717,#33302c);
+  border-radius:16px;overflow:hidden;color:white;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:55px;
+  position:relative;
+}
+.hero:before{
+  content:"";position:absolute;width:350px;height:350px;
+  border-radius:50%;background:#cbb99a18;
+  right:15%;top:10%;filter:blur(35px);
+}
+.hero-content{position:relative;z-index:2}
+.eyebrow{
+  color:var(--beige);font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(38px,5vw,62px);
+  line-height:1.08;margin:18px 0;
+}
+.hero p{color:#d5d0c7;max-width:430px;margin-bottom:27px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{
+  padding:12px 20px;border-radius:5px;font-weight:bold;
+  display:inline-block;transition:.25s;
+}
+.primary-btn{background:var(--beige);color:var(--black);border:1px solid var(--beige)}
+.secondary-btn{border:1px solid #aaa;color:white}
+.primary-btn:hover{background:white;transform:translateY(-3px)}
+.secondary-btn:hover{background:white;color:var(--black)}
+.hero-visual{
+  min-height:290px;display:flex;align-items:center;
+  justify-content:center;position:relative;z-index:1;
+}
+.hero-gadget{
+  width:190px;height:190px;object-fit:contain;
+  filter:drop-shadow(0 20px 20px #0008);
+  animation:float 4s ease-in-out infinite;
+}
+.hero-gadget.two{
+  width:145px;position:absolute;right:5%;top:5%;
+  animation-delay:1s;
+}
+.hero-gadget.three{
+  width:125px;position:absolute;left:5%;bottom:0;
+  animation-delay:2s;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-18px) rotate(4deg)}
+}
+.benefits{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-bottom:55px;
+}
+.benefit{
+  background:var(--white);padding:20px;border-radius:9px;
+  border:1px solid #e6dfd2;
+}
+.benefit strong{display:block;font-size:14px}
+.benefit span{font-size:12px;color:var(--muted)}
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin-bottom:22px;
+}
+.section-heading h2{font-size:30px}
+.section-heading p{font-size:13px;color:var(--muted)}
+.controls{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;margin-bottom:22px;
+}
+.search-input{
+  flex:1 1 240px;padding:12px 15px;
+  border:1px solid #d6cebf;border-radius:6px;
+  background:var(--white);font-size:14px;outline:none;
+}
+.search-input:focus{border-color:var(--black)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  padding:9px 14px;border:1px solid #d6cebf;
+  border-radius:5px;background:var(--white);
+  color:var(--black);font-size:13px;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--black);color:white;border-color:var(--black);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--white);border:1px solid #e8e0d3;
+  border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #28201615}
+.product-image{
+  height:205px;background:#eee8dc;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;padding:18px;
+}
+.product-image img{
+  width:100%;height:100%;object-fit:contain;
+  mix-blend-mode:multiply;transition:.35s;
+}
+.card:hover .product-image img{transform:scale(1.06)}
+.wish-btn{
+  position:absolute;right:12px;top:12px;
+  width:34px;height:34px;border:0;border-radius:50%;
+  background:white;font-size:19px;color:#777;
+}
+.wish-btn.active{color:#b33}
+.card-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.badge{
+  font-size:10px;text-transform:uppercase;letter-spacing:1px;
+  color:#81745f;font-weight:bold;margin-bottom:7px;
+}
+.card h3{font-size:15px;line-height:1.4;margin-bottom:7px}
+.card p{font-size:12px;color:var(--muted);margin-bottom:13px}
+.price-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-top:auto;
+}
+.price{font-size:17px;font-weight:bold}
+.add-btn{
+  background:var(--black);color:white;border:0;
+  padding:9px 11px;border-radius:5px;font-size:12px;
+}
+.add-btn:hover{background:#49433a}
+.cart-panel,.info-panel{
+  margin-top:55px;background:var(--white);
+  border:1px solid #e6dfd2;border-radius:12px;padding:25px;
+}
+.cart-panel h2,.info-panel h2{font-size:25px;margin-bottom:15px}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;padding:14px 0;
+  border-bottom:1px solid #eee8dc;font-size:14px;
+}
+.qty-controls{display:flex;align-items:center;gap:9px}
+.qty-btn{
+  width:29px;height:29px;border:1px solid #d6cebf;
+  background:var(--ivory);border-radius:4px;
+}
+.remove-btn{
+  background:#f5e6e3;color:#923e32;border:0;
+  padding:6px 9px;border-radius:4px;
+}
+.cart-footer{
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;margin-top:20px;
+}
+.total-text{font-size:20px;font-weight:bold}
+.checkout-btn{
+  background:var(--black);color:white;border:0;
+  padding:12px 18px;border-radius:5px;
+}
+.msg{margin-top:12px;font-weight:bold;font-size:14px}
+.info-panel p{color:#625e57;font-size:14px;max-width:750px}
+.contact-form{
+  display:grid;gap:12px;max-width:550px;margin-top:18px;
+}
+.contact-form input,.contact-form textarea{
+  padding:12px;border:1px solid #d6cebf;
+  border-radius:5px;background:var(--ivory);font:inherit;
+}
+.contact-form textarea{min-height:100px;resize:vertical}
+footer{
+  margin-top:60px;background:var(--black);
+  color:#d8d1c5;padding:35px 22px;text-align:center;
+}
+footer strong{color:var(--beige)}
+footer p{font-size:12px;margin-top:7px}
+.empty-message{padding:20px;color:var(--muted)}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{padding:38px}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .nav-wrap{padding:14px}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:60px;left:0;right:0;
+    background:var(--black);padding:20px;
+    flex-direction:column;align-items:flex-start;
+  }
+  .nav-links.open{display:flex}
+  .hero{
+    grid-template-columns:1fr;padding:32px 24px;
+    text-align:center;min-height:570px;
+  }
+  .hero-content{order:1}
+  .hero-visual{order:2;min-height:230px}
+  .hero-actions{justify-content:center}
+  .hero-gadget{width:145px;height:145px}
+  .hero-gadget.two{width:105px}
+  .hero-gadget.three{width:95px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-image{height:145px;padding:12px}
+  .card-info{padding:11px}
+  .card h3{font-size:13px}
+  .card p{font-size:11px}
+  .price{font-size:14px}
+  .add-btn{padding:8px;font-size:11px}
+  .benefits{gap:9px}
+  .benefit{padding:13px}
+  .section-heading h2{font-size:23px}
+}
+@media(max-width:370px){
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a href="#top" class="brand">TechMart</a>
-      <nav class="nav-links">
-        <a href="#products">Products</a>
-        <a href="#cart-section">Cart</a>
-        <a href="2.html">Page 2</a>
-        <a href="3.html">Page 3</a>
-        <a href="4.html">Page 4</a>
-      </nav>
-      <button class="cart-btn" onclick="scrollToCart()">
-        Cart (<span id="cart-count">0</span>)
-      </button>
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="brand">TECH<span>MART.</span></a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#products" onclick="closeMenu()">Categories</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+      <a href="#cart-section" onclick="closeMenu()">Cart</a>
+    </nav>
+    <button class="cart-btn" onclick="scrollToCart()">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
+
+<main class="container" id="home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Technology • Style • Innovation</div>
+      <h1>Upgrade Your<br>Tech Life.</h1>
+      <p>Discover smarter gadgets and everyday technology essentials. Designed for the way you live, work and create.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#products">Explore Products</a>
+        <a class="secondary-btn" href="#about">Discover More</a>
+      </div>
     </div>
-  </header>
 
-  <main class="container" id="top">
-    <section class="hero">
-      <h1>Welcome to TechMart E-Commerce Store</h1>
-      <p>Everyday tech essentials, accessories, and gear at clear INR pricing.</p>
-    </section>
+    <div class="hero-visual">
+      <img class="hero-gadget"
+        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+        alt="Premium headphones">
+      <img class="hero-gadget two"
+        src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+        alt="Computer mouse">
+      <img class="hero-gadget three"
+        src="https://images.unsplash.com/photo-1599669454699-248893623440?w=500"
+        alt="Headphones">
+    </div>
+  </section>
 
-    <section id="products">
-      <div class="controls">
-        <input
-          type="text"
-          id="search-input"
-          class="search-input"
-          placeholder="Search products (e.g., mouse, earbuds, stand)..."
-          oninput="renderProducts()"
-        />
-        <div class="filters" id="filter-buttons">
-          <button class="filter-btn active" data-cat="All" onclick="setCategory('All', this)">All</button>
-          <button class="filter-btn" data-cat="Audio" onclick="setCategory('Audio', this)">Audio</button>
-          <button class="filter-btn" data-cat="Accessories" onclick="setCategory('Accessories', this)">Accessories</button>
-          <button class="filter-btn" data-cat="Desk Setup" onclick="setCategory('Desk Setup', this)">Desk Setup</button>
+  <section class="benefits">
+    <div class="benefit"><strong>✦ Curated Technology</strong><span>Useful everyday gadgets</span></div>
+    <div class="benefit"><strong>◇ Premium Selection</strong><span>Products for modern living</span></div>
+    <div class="benefit"><strong>↗ Easy Shopping</strong><span>Simple shopping experience</span></div>
+    <div class="benefit"><strong>♡ Customer First</strong><span>Designed around your needs</span></div>
+  </section>
+
+  <section id="products">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Explore our collection</div>
+        <h2>Featured Products</h2>
+        <p>Find the right technology for your everyday life.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search-input" class="search-input"
+        type="search" placeholder="Search gadgets..."
+        oninput="renderProducts()">
+      <div class="filters" id="filter-buttons">
+        <button class="filter-btn active" onclick="setCategory('All',this)">All</button>
+        <button class="filter-btn" onclick="setCategory('Audio',this)">Audio</button>
+        <button class="filter-btn" onclick="setCategory('Accessories',this)">Accessories</button>
+        <button class="filter-btn" onclick="setCategory('Desk Setup',this)">Desk Setup</button>
+        <button class="filter-btn" onclick="setCategory('Storage',this)">Storage</button>
+        <button class="filter-btn" onclick="setCategory('Power',this)">Power</button>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <section class="cart-panel" id="cart-section">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-text">Total: ₹<span id="cart-total">0</span></div>
+      <button class="checkout-btn" onclick="placeDemoOrder()">Place Demo Order</button>
+    </div>
+    <div class="msg" id="order-msg"></div>
+  </section>
+
+  <section class="info-panel" id="about">
+    <div class="eyebrow">Our story</div>
+    <h2>Technology Made Simple.</h2>
+    <p>TechMart is a demonstration e-commerce storefront created to make discovering everyday technology simple and enjoyable. Explore gadgets, compare products and try the shopping cart experience.</p>
+  </section>
+
+  <section class="info-panel" id="contact">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Contact TechMart</h2>
+    <p>Have a question about our demo store? Send us a message below.</p>
+    <form class="contact-form" onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea placeholder="Your message" required></textarea>
+      <button class="checkout-btn" type="submit">Send Message</button>
+    </form>
+    <div class="msg" id="contact-msg"></div>
+  </section>
+</main>
+
+<footer>
+  <strong>TECHMART.</strong>
+  <p>Premium Technology Storefront • Demo Website</p>
+  <p>© 2026 TechMart. Built with HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"Wireless Bluetooth Earbuds",category:"Audio",price:1299,desc:"Compact earbuds for music and everyday calls.",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500"},
+  {id:2,name:"Ergonomic Wireless Mouse",category:"Accessories",price:699,desc:"Comfortable mouse for work and study.",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"},
+  {id:3,name:"Aluminum Laptop Stand",category:"Desk Setup",price:1099,desc:"A clean and comfortable laptop setup.",image:"https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500"},
+  {id:4,name:"USB-C Fast Charging Cable",category:"Accessories",price:349,desc:"Everyday charging and connectivity.",image:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"},
+  {id:5,name:"Over-Ear Headphones",category:"Audio",price:949,desc:"Comfortable headphones for daily listening.",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+  {id:6,name:"Extended Desk Mat",category:"Desk Setup",price:549,desc:"A spacious mat for your desk setup.",image:"https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=500"},
+  {id:7,name:"Mechanical Keyboard",category:"Accessories",price:2499,desc:"A stylish keyboard for productive typing.",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"},
+  {id:8,name:"Portable Bluetooth Speaker",category:"Audio",price:1799,desc:"Portable sound for your favourite music.",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"},
+  {id:9,name:"USB Flash Drive 64GB",category:"Storage",price:499,desc:"Compact storage for your files.",image:"https://images.unsplash.com/photo-1618410320928-25228d811631?w=500"},
+  {id:10,name:"Portable SSD Drive",category:"Storage",price:3499,desc:"Portable storage for work and projects.",image:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500"},
+  {id:11,name:"Wireless Charging Pad",category:"Power",price:899,desc:"Convenient wireless charging accessory.",image:"https://images.unsplash.com/photo-1591290619762-c5884b1f5e6b?w=500"},
+  {id:12,name:"Power Bank 20000mAh",category:"Power",price:1499,desc:"Extra battery power while travelling.",image:"https://images.unsplash.com/photo-1609592806596-b43bada2f7c9?w=500"},
+  {id:13,name:"HD Webcam",category:"Accessories",price:1899,desc:"A webcam for meetings and online classes.",image:"https://images.unsplash.com/photo-1587826080692-f439cd0b70da?w=500"},
+  {id:14,name:"USB-C Hub Adapter",category:"Accessories",price:1199,desc:"Useful ports for your laptop workspace.",image:"https://images.unsplash.com/photo-1625842268584-8f3296236761?w=500"},
+  {id:15,name:"Smart Watch",category:"Accessories",price:2299,desc:"A modern wearable for daily activities.",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+  {id:16,name:"Gaming Controller",category:"Accessories",price:1599,desc:"A controller for casual gaming.",image:"https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=500"},
+  {id:17,name:"Studio Microphone",category:"Audio",price:2799,desc:"A microphone for recording and streaming.",image:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=500"},
+  {id:18,name:"LED Desk Lamp",category:"Desk Setup",price:999,desc:"A clean lighting option for your desk.",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+  {id:19,name:"Laptop Backpack",category:"Accessories",price:1399,desc:"A practical bag for carrying your tech.",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+  {id:20,name:"Laptop Cooling Pad",category:"Desk Setup",price:1299,desc:"An accessory for a laptop workstation.",image:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500"}
+];
+
+let selectedCategory="All";
+let cart=JSON.parse(localStorage.getItem("techmart_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("techmart_wishlist")||"[]");
+
+function saveCart(){
+  localStorage.setItem("techmart_cart",JSON.stringify(cart));
+}
+function setCategory(cat,btn){
+  selectedCategory=cat;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts();
+}
+function toggleWishlist(id){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+  }else{
+    wishlist.push(id);
+  }
+  localStorage.setItem("techmart_wishlist",JSON.stringify(wishlist));
+  renderProducts();
+}
+function renderProducts(){
+  const query=document.getElementById("search-input").value.trim().toLowerCase();
+  const grid=document.getElementById("product-grid");
+  const filtered=products.filter(item=>{
+    const matchCat=selectedCategory==="All"||item.category===selectedCategory;
+    const matchText=(item.name+" "+item.desc+" "+item.category).toLowerCase().includes(query);
+    return matchCat&&matchText;
+  });
+  if(!filtered.length){
+    grid.innerHTML='<p class="empty-message">No matching products found.</p>';
+    return;
+  }
+  grid.innerHTML=filtered.map(item=>`
+    <article class="card">
+      <div class="product-image">
+        <img src="${item.image}" alt="${item.name}" loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/500x400/F5F0E6/242424?text=TechMart+Product'">
+        <button class="wish-btn ${wishlist.includes(item.id)?"active":""}"
+          aria-label="Add to wishlist" onclick="toggleWishlist(${item.id})">
+          ${wishlist.includes(item.id)?"♥":"♡"}
+        </button>
+      </div>
+      <div class="card-info">
+        <span class="badge">${item.category}</span>
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="price-row">
+          <span class="price">₹${item.price.toLocaleString("en-IN")}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
         </div>
       </div>
-
-      <div class="grid" id="product-grid"></div>
-    </section>
-
-    <section class="cart-panel" id="cart-section">
-      <h2>Your Shopping Cart</h2>
-      <div id="cart-items"></div>
-      <div class="cart-footer">
-        <div class="total-text">Total: ₹<span id="cart-total">0</span></div>
-        <button class="checkout-btn" onclick="placeDemoOrder()">Place Demo Order</button>
-      </div>
-      <div class="msg" id="order-msg"></div>
-    </section>
-  </main>
-
-  <footer>
-    TechMart Storefront &bull; Hosted on GitHub Pages
-  </footer>
-
-  <script>
-    const products = [
-      {
-        id: 1,
-        name: "Wireless Bluetooth Earbuds",
-        category: "Audio",
-        price: 1299,
-        desc: "Clear sound, lightweight fit, and everyday calling support."
-      },
-      {
-        id: 2,
-        name: "Ergonomic Wireless Mouse",
-        category: "Accessories",
-        price: 699,
-        desc: "Smooth tracking and comfortable grip for long study or work hours."
-      },
-      {
-        id: 3,
-        name: "Aluminum Laptop Stand",
-        category: "Desk Setup",
-        price: 1099,
-        desc: "Raises screen height for better posture and airflow."
-      },
-      {
-        id: 4,
-        name: "USB-C Fast Charging Cable (1.5m)",
-        category: "Accessories",
-        price: 349,
-        desc: "Braided daily cable for phones, tablets, and power banks."
-      },
-      {
-        id: 5,
-        name: "Over-Ear Wired Headphones",
-        category: "Audio",
-        price: 949,
-        desc: "Zero-lag audio with soft ear cushions for classes and media."
-      },
-      {
-        id: 6,
-        name: "Extended Desk Mat",
-        category: "Desk Setup",
-        price: 549,
-        desc: "Non-slip base with plenty of room for keyboard and mouse."
-      }
-    ];
-
-    let selectedCategory = "All";
-    let cart = JSON.parse(localStorage.getItem("techmart_cart") || "[]");
-
-    function saveCart() {
-      localStorage.setItem("techmart_cart", JSON.stringify(cart));
-    }
-
-    function setCategory(cat, btnEl) {
-      selectedCategory = cat;
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btnEl.classList.add("active");
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const query = document.getElementById("search-input").value.trim().toLowerCase();
-      const grid = document.getElementById("product-grid");
-
-      const filtered = products.filter((item) => {
-        const matchesCat = selectedCategory === "All" || item.category === selectedCategory;
-        const matchesQuery =
-          item.name.toLowerCase().includes(query) ||
-          item.desc.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "<p>No matching products found.</p>";
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="card">
-            <div>
-              <span class="badge">${item.category}</span>
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
-            </div>
-            <div class="price-row">
-              <span class="price">₹${item.price.toLocaleString("en-IN")}</span>
-              <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function addToCart(id) {
-      const prod = products.find((p) => p.id === id);
-      if (!prod) return;
-
-      const existing = cart.find((c) => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
-      }
-
-      document.getElementById("order-msg").textContent = "";
-      saveCart();
-      renderCart();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find((c) => c.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter((c) => c.id !== id);
-      }
-      saveCart();
-      renderCart();
-    }
-
-    function removeItem(id) {
-      cart = cart.filter((c) => c.id !== id);
-      saveCart();
-      renderCart();
-    }
-
-    function renderCart() {
-      const itemsBox = document.getElementById("cart-items");
-      const countEl = document.getElementById("cart-count");
-      const totalEl = document.getElementById("cart-total");
-
-      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      countEl.textContent = totalCount;
-      totalEl.textContent = totalPrice.toLocaleString("en-IN");
-
-      if (cart.length === 0) {
-        itemsBox.innerHTML = "<p>Your cart is empty. Add a product to get started.</p>";
-        return;
-      }
-
-      itemsBox.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="cart-item">
-            <div>
-              <strong>${item.name}</strong> &mdash; ₹${item.price.toLocaleString("en-IN")} each
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-              <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function placeDemoOrder() {
-      const msgEl = document.getElementById("order-msg");
-      if (cart.length === 0) {
-        msgEl.style.color = "#b91c1c";
-        msgEl.textContent = "Add at least one item before placing a demo order.";
-        return;
-      }
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      msgEl.style.color = "#15803d";
-      msgEl.textContent = `Demo order recorded for ₹${totalPrice.toLocaleString("en-IN")}!`;
-    }
-
-    function scrollToCart() {
-      document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    renderProducts();
-    renderCart();
-  </script>
-</body>
-</html>
+    </article>
+  `).join("");
+}
+function addToCart(id){
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
+  const existing=cart.find(item=>item.id===id);
+  if(existing)existing.qty++;
+  else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+  document.getElementById("order-msg").textContent="";
+  saveCart();
+  renderCart();
+}
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+  saveCart();
+  renderCart();
+}
+function removeItem(id){
+  cart=cart.filter(x=>x.id!==id);
+  saveCart();
+  renderCart();
+}
+function renderCart(){
+  const itemsBox=document.getElementById("cart-items");
+  const count=cart.reduce((s,x)=>s+x.qty,0);
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById("cart-count").textContent=count;
+  doc
