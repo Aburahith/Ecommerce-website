@@ -30,6 +30,15 @@
     .add-btn:hover { background-color: #A99170; }
     .msg { margin-top: 16px; font-size: 14px; color: #15803d; font-weight: bold; }
     footer { text-align: center; padding: 24px 16px; font-size: 13px; color: #77736C; }
+    .product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #F5F0E6;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
   </style>
 </head>
 <body>
@@ -63,12 +72,30 @@
   </footer>
 
   <script>
-    const extraProducts = [
-      { id: 101, name: "Compact Mechanical Keyboard", category: "Desk Setup", price: 1899, desc: "Crisp key feedback for coding, typing, and daily desk work." },
-      { id: 102, name: "7-in-1 USB-C Hub Adapter", category: "Accessories", price: 1199, desc: "Extra USB ports and card slots for laptops and tablets." },
-      { id: 103, name: "20,000mAh Fast Power Bank", category: "Accessories", price: 1499, desc: "Reliable backup power for college days and travel." },
-      { id: 104, name: "Adjustable Phone & Cam Stand", category: "Desk Setup", price: 499, desc: "Steady angle adjustment for video calls and study notes." }
-    ];
+   
+const extraProducts = [
+  { id: 101, name: "Compact Mechanical Keyboard", category: "Desk Setup", price: 1899, desc: "Crisp key feedback for coding and daily typing.", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600" },
+  { id: 102, name: "7-in-1 USB-C Hub Adapter", category: "Accessories", price: 1199, desc: "Extra USB ports and card slots for laptops.", image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600" },
+  { id: 103, name: "20,000mAh Fast Power Bank", category: "Accessories", price: 1499, desc: "Reliable backup power for college and travel.", image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600" },
+  { id: 104, name: "Adjustable Phone Stand", category: "Desk Setup", price: 499, desc: "Adjustable stand for video calls and study.", image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=600" },
+  { id: 105, name: "Wireless Mouse", category: "Accessories", price: 799, desc: "Comfortable wireless mouse for everyday use.", image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600" },
+  { id: 106, name: "Bluetooth Headphones", category: "Audio", price: 1999, desc: "Enjoy music with comfortable wireless headphones.", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" },
+  { id: 107, name: "Smart Watch", category: "Wearables", price: 2499, desc: "Track your daily activity and notifications.", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" },
+  { id: 108, name: "Laptop Stand", category: "Desk Setup", price: 999, desc: "Improve your laptop viewing angle.", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" },
+  { id: 109, name: "USB Flash Drive 64GB", category: "Storage", price: 499, desc: "Portable storage for documents and files.", image: "https://images.unsplash.com/photo-1618410320928-25228d811631?w=600" },
+  { id: 110, name: "Portable SSD 500GB", category: "Storage", price: 3499, desc: "Fast portable storage for your important data.", image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600" },
+  { id: 111, name: "Bluetooth Speaker", category: "Audio", price: 1299, desc: "Portable speaker for music and entertainment.", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600" },
+  { id: 112, name: "1080p Webcam", category: "Accessories", price: 1499, desc: "Clear video for online classes and meetings.", image: "https://images.unsplash.com/photo-1587826080692-f439cd0b70da?w=600" },
+  { id: 113, name: "Gaming Mouse Pad", category: "Gaming", price: 399, desc: "Smooth surface for accurate mouse movement.", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600" },
+  { id: 114, name: "Wireless Earbuds", category: "Audio", price: 1599, desc: "Compact wireless audio for everyday use.", image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600" },
+  { id: 115, name: "Laptop Backpack", category: "Accessories", price: 1299, desc: "Carry your laptop and accessories safely.", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" },
+  { id: 116, name: "Fast Charging Adapter", category: "Accessories", price: 699, desc: "Compact charging adapter for compatible devices.", image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600" },
+  { id: 117, name: "HDMI Cable", category: "Accessories", price: 299, desc: "Connect compatible devices to external displays.", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" },
+  { id: 118, name: "RGB Desk Light", category: "Desk Setup", price: 899, desc: "Add ambient lighting to your desk setup.", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600" },
+  { id: 119, name: "Laptop Cooling Pad", category: "Desk Setup", price: 1099, desc: "Cooling support for compatible laptops.", image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600" },
+  { id: 120, name: "Mini Projector", category: "Electronics", price: 5999, desc: "Enjoy a big-screen viewing experience.", image: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=600" }
+];
+
 
     function getCart() {
       return JSON.parse(localStorage.getItem("techmart_cart") || "[]");
@@ -96,6 +123,7 @@
         (item) => `
         <article class="card">
           <div>
+          <img src="${item.image}" alt="${item.name}" class="product-image">
             <span class="badge">${item.category}</span>
             <h3>${item.name}</h3>
             <p>${item.desc}</p>
