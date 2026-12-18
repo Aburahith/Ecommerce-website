@@ -472,26 +472,75 @@ function addToCart(id){
   const existing=cart.find(item=>item.id===id);
   if(existing)existing.qty++;
   else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
-  document.getElementById("order-msg").textContent="";
-  saveCart();
-  renderCart();
-}
-function changeQty(id,delta){
-  const item=cart.find(x=>x.id===id);
-  if(!item)return;
-  item.qty+=delta;
-  if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-  saveCart();
-  renderCart();
-}
-function removeItem(id){
-  cart=cart.filter(x=>x.id!==id);
-  saveCart();
-  renderCart();
-}
+  
 function renderCart(){
-  const itemsBox=document.getElementById("cart-items");
-  const count=cart.reduce((s,x)=>s+x.qty,0);
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  document.getElementById("cart-count").textContent=count;
-  doc
+  const itemsBox = document.getElementById("cart-items");
+  const count = cart.reduce((s, x) => s + x.qty, 0);
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("cart-total").textContent =
+    total.toLocaleString("en-IN");
+
+  if(cart.length === 0){
+    itemsBox.innerHTML = '<p class="empty-message">Your cart is empty.</p>';
+  } else {
+    itemsBox.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <strong>${item.name}</strong>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+        </div>
+        <strong>₹${(item.price * item.qty).toLocaleString("en-IN")}</strong>
+      </div>
+    `).join("");
+  }
+}
+
+function toggleMenu(){
+  const nav = document.getElementById("nav-links");
+  nav.classList.toggle("open");
+}
+
+function closeMenu(){
+  document.getElementById("nav-links").classList.remove("open");
+}
+
+function scrollToCart(){
+  document.getElementById("cart-section").scrollIntoView({
+    behavior:"smooth"
+  });
+  closeMenu();
+}
+
+function placeDemoOrder(){
+  if(cart.length === 0){
+    document.getElementById("order-msg").textContent =
+      "Your cart is empty. Add products first.";
+    return;
+  }
+
+  document.getElementById("order-msg").textContent =
+    "Demo order placed successfully! Thank you for shopping.";
+
+  cart = [];
+  saveCart();
+  renderCart();
+}
+
+function sendMessage(event){
+  event.preventDefault();
+  document.getElementById("contact-msg").textContent =
+    "Thank you! This is a demo contact form.";
+  event.target.reset();
+}
+
+renderProducts();
+renderCart();
+
+</script>
+</body>
+</html>
